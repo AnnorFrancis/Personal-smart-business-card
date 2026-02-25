@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Perkins Creative Smart Card</title>
+    <link rel="icon" href="assets/favicons/logo.png" />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="assets/favicon-180.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="assets/favicon-32.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="assets/favicon-16.png"
+    />
+    <meta name="theme-color" content="#ad8a56" />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <div class="wrap">
+      <div class="card">
+        <div class="topbar">
+          <div class="brand">
+            <!-- Custom brand icon and name for Perkins Creative -->
+            <i class="fas fa-laptop-code"></i>
+            <span>Perkins Creative</span>
+          </div>
+
+          <div style="display: flex; gap: 8px; flex-wrap: wrap">
+            <button
+              id="themeBtn"
+              class="pill"
+              type="button"
+              title="Toggle theme"
+            >
+              <i class="fas fa-moon"></i>
+              <span>Theme</span>
+            </button>
+
+            <a
+              id="modeBtn"
+              class="pill"
+              href="#"
+              title="Toggle Builder/Delivery Mode"
+            >
+              <i class="fas fa-tools"></i>
+              <span>Builder</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="profile-img">
+          <!-- Use the customised avatar image provided by the user -->
+          <img id="avatar" src="assets/mineImg.png" alt="Profile photo" />
+        </div>
+
+        <!-- Display only the name and a short bio to avoid duplicate titles/company lines -->
+        <h1 id="name">Your Name</h1>
+        <p class="description" id="bio">Short bio describing the business.</p>
+
+        <!-- New HERO Section -->
+        <div id="hero">
+          <!-- Service tags removed from hero to keep the card clean; categories remain in the selector below -->
+          <p class="tagline" id="tagline"></p>
+          <div class="hero-cta">
+            <a
+              id="waPrimaryBtn"
+              class="btn"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <i class="fab fa-whatsapp"></i>
+              <!-- Updated call-to-action for WhatsApp: more general than "Book / Order" -->
+              <span id="waPrimaryLabel">Contact Us on WhatsApp</span>
+            </a>
+            <div class="hero-secondary">
+              <a id="callHero" class="pill" href="#" title="Call">
+                <i class="fas fa-phone"></i>
+              </a>
+              <a
+                id="instaHero"
+                class="pill"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Instagram"
+              >
+                <i class="fab fa-instagram"></i>
+              </a>
+            </div>
+          </div>
+          <div id="serviceSelector" class="service-selector"></div>
+        </div>
+
+        <!-- Services removed per user request -->
+
+        <!-- Gallery Section -->
+        <div class="section" id="gallerySection">
+          <h3 class="section-title">Featured Services</h3>
+          <div id="galleryGrid"></div>
+        </div>
+
+        <!-- Pricing removed per user request -->
+
+        <!-- Testimonials removed per user request -->
+
+        <!-- Location Section -->
+        <div class="section" id="locationSection">
+          <h3 class="section-title">Location</h3>
+          <!-- Hours removed: only location will be displayed -->
+          <p id="location"></p>
+        </div>
+        <div class="btn-group" id="buttons"></div>
+
+        <div class="qr">
+          <img id="qrImg" alt="QR Code to this card" />
+          <div class="hint">
+            Scan the QR code to open this card. (It automatically uses your live
+            URL.)
+          </div>
+        </div>
+
+        <div class="sub-actions" id="actionsBar">
+          <button id="shareBtn" type="button">
+            <i class="fas fa-share-alt"></i> Share
+          </button>
+          <button id="saveContactBtn" type="button">
+            <i class="fas fa-address-book"></i> Save Contact
+          </button>
+
+          <button id="editToggleBtn" type="button">
+            <i class="fas fa-pen"></i> Edit
+          </button>
+
+          <button
+            id="lockBtn"
+            type="button"
+            title="Lock editing on this device"
+          >
+            <i class="fas fa-lock"></i> Lock
+          </button>
+        </div>
+
+        <div class="editor" id="editor">
+          <h2>
+            <span>Client Builder (Edit Panel)</span>
+            <span style="font-size: 0.82rem; color: var(--muted-text)"
+              >Saved locally</span
+            >
+          </h2>
+
+          <div class="grid">
+            <div class="field">
+              <label>Full name</label>
+              <input
+                id="f_name"
+                type="text"
+                placeholder="e.g., Francis Annor"
+              />
+            </div>
+            <div class="field">
+              <label>Role / Title</label>
+              <input id="f_role" type="text" placeholder="e.g., Barber" />
+            </div>
+            <div class="field">
+              <label>Company</label>
+              <input
+                id="f_company"
+                type="text"
+                placeholder="e.g., Annor Cuts"
+              />
+            </div>
+            <div class="field">
+              <label>Primary color</label>
+              <input id="f_color" type="text" placeholder="#0654ba" />
+            </div>
+
+            <div class="field">
+              <label>Phone</label>
+              <input id="f_phone" type="text" placeholder="+233..." />
+            </div>
+            <div class="field">
+              <label>Email</label>
+              <input id="f_email" type="email" placeholder="you@example.com" />
+            </div>
+
+            <div class="field">
+              <label>WhatsApp</label>
+              <input id="f_whatsapp" type="text" placeholder="+233..." />
+            </div>
+
+            <div class="field">
+              <label>LinkedIn</label>
+              <input
+                id="f_linkedin"
+                type="text"
+                placeholder="https://linkedin.com/in/..."
+              />
+            </div>
+            <div class="field">
+              <label>X / Twitter</label>
+              <input
+                id="f_twitter"
+                type="text"
+                placeholder="https://x.com/..."
+              />
+            </div>
+
+            <div class="field" style="grid-column: 1 / -1">
+              <label>Bio</label>
+              <textarea
+                id="f_bio"
+                placeholder="A short clear tagline..."
+              ></textarea>
+            </div>
+
+            <!-- New fields for Beauty + Fashion template -->
+            <div class="field" style="grid-column: 1 / -1">
+              <label>Tagline</label>
+              <input
+                id="f_tagline"
+                type="text"
+                placeholder="Design. Develop. Dominate."
+              />
+            </div>
+
+            <!-- Profile photo upload: allows updating the avatar image -->
+            <div class="field" style="grid-column: 1 / -1">
+              <label>Profile photo</label>
+              <input id="f_avatarFile" type="file" accept="image/*" />
+              <small style="color: var(--muted-text); font-size: 0.8rem"
+                >Upload a new profile image to replace the default
+                avatar.</small
+              >
+            </div>
+
+            <!-- Service categories input removed -->
+
+            <div class="field">
+              <label>Hours</label>
+              <input id="f_hours" type="text" placeholder="Mon–Sat, 9am–8pm" />
+            </div>
+            <div class="field">
+              <label>Location</label>
+              <input id="f_location" type="text" placeholder="Accra, Ghana" />
+            </div>
+
+            <!-- Google Maps URL input removed -->
+
+            <div class="field">
+              <label>Instagram</label>
+              <input
+                id="f_instagram"
+                type="text"
+                placeholder="https://instagram.com/..."
+              />
+            </div>
+
+            <!-- Pricing and WhatsApp presets removed -->
+
+            <!-- Gallery Image Uploads -->
+            <div class="field" style="grid-column: 1 / -1">
+              <label>Featured Services Images</label>
+              <p
+                style="
+                  font-size: 0.85rem;
+                  color: var(--muted-text);
+                  margin-bottom: 10px;
+                "
+              >
+                Upload custom images for each featured service
+              </p>
+              <div
+                id="galleryUploadContainer"
+                style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px"
+              ></div>
+            </div>
+
+            <!-- Theme preset selector -->
+            <div class="field" style="grid-column: 1 / -1">
+              <label>Theme preset</label>
+              <select id="f_themePreset">
+                <option value="royal">Royal Blue</option>
+                <option value="rose">Rose Pink</option>
+                <option value="emerald">Emerald Green</option>
+                <option value="gold">Black/Gold</option>
+                <option value="lavender">Purple/Lavender</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="editor-actions">
+            <button id="saveEditsBtn" class="pill primary" type="button">
+              <i class="fas fa-save"></i> Save
+            </button>
+
+            <button id="resetBtn" class="pill" type="button">
+              <i class="fas fa-undo"></i> Reset
+            </button>
+
+            <button id="exportBtn" class="pill" type="button">
+              <i class="fas fa-file-export"></i> Export JSON
+            </button>
+
+            <label class="pill" style="cursor: pointer">
+              <i class="fas fa-file-import"></i> Import JSON
+              <input
+                id="importInput"
+                type="file"
+                accept="application/json"
+                style="display: none"
+              />
+            </label>
+          </div>
+
+          <p class="hint" style="margin-top: 10px">
+            Tip: Export JSON saves the client’s profile so you can reuse it
+            later or re-deploy quickly.
+          </p>
+        </div>
+
+        <div class="hint" style="margin-top: 14px">
+          <!-- PRO tip: Use “Delivery Mode” to hide edit tools before sending the
+          link to a client. -->
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <!-- Sticky bottom bar -->
+    <div class="sticky-bar" id="stickyBar">
+      <a id="whatsappSticky" href="#" target="_blank" rel="noopener noreferrer">
+        <i class="fab fa-whatsapp"></i> WhatsApp
+      </a>
+      <a id="callSticky" href="#"> <i class="fas fa-phone"></i> Call </a>
+    </div>
+
+    <!-- Gallery modal moved here to avoid clipping issues inside .card -->
+    <div id="galleryModal" class="gallery-modal">
+      <div class="modal-inner">
+        <span id="modalClose" class="modal-close">&times;</span>
+        <img id="modalImg" src="" alt="" />
+        <div id="modalLabel"></div>
+        <div id="modalPrice"></div>
+      </div>
+    </div>
+  </body>
+  <script src="script.js"></script>
+</html>
