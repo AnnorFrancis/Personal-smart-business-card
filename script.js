@@ -1032,12 +1032,17 @@ const THEME_PACKS = [
 ];
 
 function getSavedThemeId() {
+  // For public deployments, always lock to Gold Glitter theme
+  if (!IS_LOCAL_DEV) {
+    return "gold";
+  }
+  // For local development, allow theme switching
   const saved = localStorage.getItem("dbc_theme_pack");
   if (!saved) {
     const legacy = localStorage.getItem("dbc_theme");
     if (legacy === "dark") return "midnight";
     if (legacy === "light") return "ocean";
-    return THEME_PACKS[0].id;
+    return "gold"; // Default to Gold for consistency
   }
   return saved;
 }
@@ -1113,7 +1118,10 @@ function applyThemePack(themeId, { animate = true } = {}) {
 
   // apply new theme
   document.body.classList.add(pack.bodyClass);
-  localStorage.setItem("dbc_theme_pack", pack.id);
+  // Only save theme to localStorage on local development; public always stays locked to Gold
+  if (IS_LOCAL_DEV) {
+    localStorage.setItem("dbc_theme_pack", pack.id);
+  }
 
   // update the button label/icon so client can SEE the innovation
   const btn = $("themeBtn");
